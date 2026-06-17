@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عرض سعر — GTS Transport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 20mm 26mm 20mm;
+    @bottom-center {
+      content: "GTS Transport — عرض سعر تقني — يونيو 2026";
+      font-size: 7.5pt;
+      color: #999;
+      font-family: 'Cairo', 'Segoe UI', 'Tahoma', sans-serif;
+    }
+  }
+  @page cover {
+    margin: 0;
+    @bottom-center { content: none; }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Cairo', 'Segoe UI', 'Tahoma', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.8;
+    color: #111;
+    direction: rtl;
+    background: #fff;
+  }
+
+  /* ===== COVER ===== */
+  .cover {
+    page: cover;
+    width: 210mm; height: 297mm;
+    background: #1B2A4A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border: 70px solid rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 600px; height: 600px;
+    border: 90px solid rgba(255,255,255,0.02);
+    border-radius: 50%;
+  }
+  .cover .logo-mark {
+    font-size: 48px;
+    font-weight: 300;
+    color: #fff;
+    letter-spacing: 8px;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover .logo-mark span { color: #C8963E; }
+  .cover .tagline {
+    font-size: 11pt;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 10px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.4;
+  }
+  .cover h2 {
+    font-size: 14pt;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+    z-index: 1;
+  }
+  .cover .client-line {
+    position: absolute;
+    bottom: 60px; right: 50px;
+    text-align: right; z-index: 1;
+  }
+  .cover .client-line .label {
+    font-size: 9pt;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .cover .client-line .name {
+    font-size: 12pt;
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+  }
+  .cover .date-line {
+    position: absolute;
+    bottom: 60px; left: 50px;
+    z-index: 1;
+    font-size: 9pt;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+  }
+  .cover .bottom-strip {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: #C8963E;
+    z-index: 1;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  h2.section {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #1B2A4A;
+    margin: 0 0 14px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #C8963E;
+    page-break-after: avoid;
+  }
+  h2.section .num {
+    display: inline-block;
+    font-size: 36pt;
+    font-weight: 300;
+    color: #C8963E;
+    opacity: 0.3;
+    margin-left: 8px;
+    vertical-align: middle;
+    line-height: 1;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #1B2A4A;
+    margin: 18px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #333;
+    margin: 14px 0 6px 0;
+  }
+
+  /* ===== TABLES ===== */
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 14px 0;
+    font-size: 10pt;
+    border-radius: 6px;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #1B2A4A;
+    color: #fff;
+    padding: 10px 14px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 9.5pt;
+  }
+  th:first-child { border-radius: 0 6px 0 0; }
+  th:last-child { border-radius: 6px 0 0 0; }
+  td {
+    padding: 9px 14px;
+    background: #fff;
+    border-bottom: 1px solid #E0E0E0;
+  }
+  tr:nth-child(even) td { background: #F4F4F4; }
+  .total-row td {
+    background: #1B2A4A !important;
+    color: #fff !important;
+    font-weight: 700;
+    border-bottom: none;
+  }
+
+  /* ===== CARDS ===== */
+  .option-card {
+    background: #fff;
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 14px 0;
+    page-break-inside: avoid;
+    border: 1px solid #E5E5E5;
+  }
+  .option-card h4 { color: #1B2A4A; font-size: 12pt; margin-top: 0; }
+  .option-card .price-tag {
+    display: inline-block;
+    background: #C8963E;
+    color: #fff;
+    padding: 5px 16px;
+    border-radius: 4px;
+    font-size: 10pt;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+  .option-card ul { margin: 8px 0 0 0; padding-right: 20px; }
+  .option-card li { margin-bottom: 4px; font-size: 10pt; }
+  .pro-con { margin-top: 8px; }
+  .pro-con strong.pro { color: #1B7A3A; }
+  .pro-con strong.con { color: #C0392B; }
+
+  /* ===== HIGHLIGHT ===== */
+  .highlight {
+    background: #fff;
+    border-right: 3px solid #C8963E;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 10pt;
+    border-radius: 0 4px 4px 0;
+    page-break-inside: avoid;
+  }
+  .highlight strong { color: #1B2A4A; }
+
+  /* ===== TIMELINE ===== */
+  .timeline { margin: 16px 0; }
+  .timeline-item {
+    border-right: 2px solid #1B2A4A;
+    padding-right: 16px;
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+  .timeline-item .phase { font-weight: 700; color: #1B2A4A; font-size: 11pt; }
+  .timeline-item .period {
+    display: inline-block;
+    background: #C8963E;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-size: 8.5pt;
+    margin-bottom: 6px;
+  }
+  .timeline-item ul { margin-right: 0; padding-right: 18px; }
+  .timeline-item li { font-size: 10pt; margin-bottom: 2px; }
+
+  p { margin-bottom: 8px; }
+  ul { margin: 6px 0; padding-right: 20px; }
+  li { margin-bottom: 3px; font-size: 10pt; }
+
+  .pb { page-break-before: always; }
+
+  .contact-table td {
+    background: transparent !important;
+    border: none;
+    padding: 3px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo-mark"><span>G</span>TS</div>
+  <div class="tagline">T R A N S P O R T</div>
+  <h1>تطوير الموقع الإلكتروني<br>ولوحة التحكم</h1>
+  <h2>منصة رقمية متكاملة لإدارة المحتوى والخدمات</h2>
+  <div class="client-line">
+    <div class="label">مقدم إلى</div>
+    <div class="name">شركة GTS للنقل والتخليص الجمركي</div>
+  </div>
+  <div class="date-line">يونيو 2026</div>
+  <div class="bottom-strip"></div>
+</div>
+
+<div class="pb"></div>
+<h2 class="section"><span class="num">01</span> تحليل الوضع الحالي</h2>
+
+<h3>الموقع الحالي — gts-trans.com</h3>
+
+<table>
+  <tr><th style="width:35%;">العنصر</th><th>التفاصيل</th></tr>
+  <tr><td>عدد الصفحات</td><td>11 صفحة HTML ثابتة</td></tr>
+  <tr><td>نوع الموقع</td><td>Static HTML — لا Backend ولا قاعدة بيانات ولا لوحة تحكم</td></tr>
+  <tr><td>التقنيات</td><td>Bootstrap 5 + jQuery 3.4.1 + OWL Carousel</td></tr>
+  <tr><td>إدارة المحتوى</td><td>يدوية بالكامل — أي تعديل يتطلب مبرمجاً يعدل HTML</td></tr>
+  <tr><td>التفاعل</td><td>صفر — فورم الاتصال لا يرسل (بدون action/method)</td></tr>
+  <tr><td>آخر تحديث</td><td>28 مارس 2023 — أكثر من سنتين دون صيانة</td></tr>
+  <tr><td>الاستضافة</td><td>Gigabit Hosting — ماليزيا (Apache / Linux)</td></tr>
+  <tr><td>سيرفر البريد</td><td>SmarterMail — ويندوز (خارجي، منفصل عن الموقع)</td></tr>
+  <tr><td>SSL</td><td>Let's Encrypt — صالح حتى 6 أغسطس 2026</td></tr>
+  <tr><td>الدومين</td><td>ينتهي 12 أغسطس 2026 — تجديده خارج نطاق العمل (مسؤولية الشركة)</td></tr>
+</table>
+
+<div class="highlight">
+  <strong>الخلاصة:</strong> الموقع الحالي "بروشور إلكتروني ثابت" لا يقدم أي تفاعل مع العملاء — لا يمكن للزائر إرسال طلب أو التواصل مع الشركة من خلال الموقع. لا توجد لوحة تحكم لإدارة المحتوى أو متابعة التواصل مع العملاء. أي تعديل يتطلب تدخلاً برمجياً مباشراً في كود HTML.
+</div>
+
+<div class="pb"></div>
+<h2 class="section"><span class="num">02</span> الحل المقترح</h2>
+
+<p>سيتم بناء موقع احترافي يتناسب مع الهوية البصرية للشركة، يجمع بين التصميم العصري والأداء العالي.</p>
+
+<h3>المكونات الأساسية</h3>
+<table>
+  <tr><th style="width:22%;">المكون</th><th>الوصف</th></tr>
+  <tr><td><strong>الموقع العام</strong></td><td>React.js — واجهة عصرية تفاعلية سريعة. جميع صفحات الشركة بتصميم متجاوب (جوال، تابلت، ديسكتوب). دعم RTL كامل. محتوى ديناميكي يُدار من لوحة التحكم.</td></tr>
+  <tr><td><strong>لوحة التحكم</strong></td><td>Dashboard إداري كامل بـ React.js: إدارة المحتوى، الخدمات، المصانع، الصور، متابعة استفسارات العملاء، إحصائيات.</td></tr>
+  <tr><td><strong>Backend + API</strong></td><td>الطبقة الخلفية — ثلاثة خيارات تنفيذية (مفصلة في القسم التالي).</td></tr>
+  <tr><td><strong>قاعدة البيانات</strong></td><td>حفظ المحتوى، العملاء، الطلبات، الإعدادات.</td></tr>
+  <tr><td><strong>المصادقة</strong></td><td>دخول آمن للموظفين إلى لوحة التحكم.</td></tr>
+</table>
+
+<h3>ما أحتاجه من الشركة للبدء</h3>
+<ul>
+  <li>الهوية البصرية (الشعار، الألوان الرسمية، الخطوط المعتمدة)</li>
+  <li>نصوص المحتوى المطلوبة لكل صفحة (الخدمات، المصانع، عن الشركة...)</li>
+  <li>أي صور احترافية ترغبون في استخدامها</li>
+  <li>صلاحيات الوصول إلى سيرفر الاستضافة الحالي أو معلومات FTP/cPanel</li>
+</ul>
+
+<div class="highlight">
+  <strong>نطاق العمل:</strong> عملي يقتصر على الموقع ولوحة التحكم فقط. سيرفر البريد (SmarterMail) خارج نطاق العقد. تجديد الدومين مسؤولية الشركة. سأعمل على نفس السيرفر المستخدم حالياً.
+</div>
+
+<div class="pb"></div>
+<h2 class="section"><span class="num">03</span> المسارات التقنية</h2>
+
+<div class="option-card">
+  <h4>الخيار الأول — React.js + Firebase (Serverless)</h4>
+  <div class="price-tag">1,200 دولار</div>
+  <p>موقع ولوحة تحكم React.js يتصلان مباشرة بـ Firebase (قاعدة بيانات + تخزين صور + مصادقة). لا نحتاج بناء سيرفر خلفي.</p>
+  <div class="pro-con">
+    <strong class="pro">المميزات:</strong>
+    <ul>
+      <li>تطوير أسرع — لا بناء API من الصفر</li>
+      <li>قابلية توسع تلقائية — بيانات حية Real-time</li>
+      <li>صيانة شبه معدومة — Google تدير التحديثات والأمان</li>
+    </ul>
+  </div>
+  <div class="pro-con">
+    <strong class="con">العيوب:</strong>
+    <ul>
+      <li>مرتبط بـ Google — نقل البيانات لمزود آخر يحتاج جهداً</li>
+      <li>قد يفرض تكاليف خارجية عند الاستخدام الثقيل أو تخزين صور كبير</li>
+    </ul>
+  </div>
+</div>
+
+<div class="option-card">
+  <h4>الخيار الثاني — React.js + WordPress (Headless CMS)</h4>
+  <div class="price-tag">1,500 دولار</div>
+  <p>موقع React.js + لوحة تحكم React.js، كلاهما يتصلان بـ WordPress عبر REST API. الصور تُخزَّن على سيرفر الشركة مباشرة.</p>
+  <div class="pro-con">
+    <strong class="pro">المميزات:</strong>
+    <ul>
+      <li>تحكم كامل في البيانات — كل شيء على سيرفر الشركة</li>
+      <li>SEO ممتاز — ووردبريس محسن لمحركات البحث + إضافات جاهزة</li>
+      <li>لا تكاليف خارجية — تستخدم الاستضافة الحالية</li>
+    </ul>
+  </div>
+  <div class="pro-con">
+    <strong class="con">العيوب:</strong>
+    <ul>
+      <li>تطوير أطول — إعداد ووردبريس + تخصيص REST API</li>
+      <li>يحتاج صيانة دورية (تحديثات ووردبريس)</li>
+      <li>البيانات لا تحدث تلقائياً — يجب عمل Refresh للصفحة لتحديث المحتوى</li>
+    </ul>
+  </div>
+</div>
+
+<div class="option-card">
+  <h4>الخيار الثالث — هجين: Firebase + WordPress</h4>
+  <div class="price-tag">1,350 دولار</div>
+  <p>حل وسط: Firebase للمصادقة وقاعدة البيانات (أمان وسرعة وReal-time) + ووردبريس Headless لإدارة الصور والملفات على سيرفر الشركة.</p>
+  <div class="pro-con">
+    <strong class="pro">المميزات:</strong>
+    <ul>
+      <li>أمان احترافي — Firebase Authentication جاهز ومختبر</li>
+      <li>بيانات حية — الصور على سيرفر الشركة لتجنب تكاليف تخزين Firebase</li>
+      <li>مرونة عالية — أفضل ما في العالمين</li>
+    </ul>
+  </div>
+  <div class="pro-con">
+    <strong class="con">العيوب:</strong>
+    <ul>
+      <li>نظامين للصيانة (Firebase + WordPress) — تعقيد أعلى قليلاً</li>
+      <li>قد يفرض Firebase تكاليف خارجية عند الاستخدام الثقيل جداً</li>
+    </ul>
+  </div>
+</div>
+
+<div class="pb"></div>
+<h2 class="section"><span class="num">04</span> نطاق العمل وخطوات التنفيذ</h2>
+
+<div class="timeline">
+  <div class="timeline-item">
+    <div class="phase">استلام الهوية وإعداد الأساس</div>
+    <div class="period">الأسبوع الأول</div>
+    <ul>
+      <li>استلام الهوية البصرية والمحتوى من الشركة</li>
+      <li>تثبيت وإعداد React.js + Tailwind وهيكلة المشروع</li>
+      <li>بناء الهيكل الأساسي للوحة التحكم (شاشة الدخول، القائمة)</li>
+    </ul>
+  </div>
+  <div class="timeline-item">
+    <div class="phase">الموقع العام — جميع الصفحات</div>
+    <div class="period">الأسبوع الثاني – الثالث</div>
+    <ul>
+      <li>بناء جميع صفحات الموقع: الرئيسية، الخدمات، المصانع، المعرض، التواصل</li>
+      <li>تصميم متجاوب Responsive + دعم RTL كامل</li>
+      <li>تحسين الأداء (ضغط الصور، Lazy Loading)</li>
+    </ul>
+  </div>
+  <div class="timeline-item">
+    <div class="phase">النظام الخلفي Backend + API</div>
+    <div class="period">الأسبوع الثالث – الرابع</div>
+    <ul>
+      <li>إعداد قاعدة البيانات — حسب الخيار المختار</li>
+      <li>بناء REST API — ربط الموقع ولوحة التحكم بقاعدة البيانات</li>
+      <li>نظام المصادقة والأمان</li>
+    </ul>
+  </div>
+  <div class="timeline-item">
+    <div class="phase">لوحة التحكم كاملة</div>
+    <div class="period">الأسبوع الرابع – الخامس</div>
+    <ul>
+      <li>إدارة المحتوى (الخدمات، المصانع، الصفحات)</li>
+      <li>إدارة الصور والوسائط — استفسارات العملاء</li>
+      <li>لوحة إحصائيات ورسوم بيانية</li>
+    </ul>
+  </div>
+  <div class="timeline-item">
+    <div class="phase">الاختبار والتسليم</div>
+    <div class="period">الأسبوع الخامس</div>
+    <ul>
+      <li>اختبار شامل (وظائف، أداء، أمان، توافق الأجهزة)</li>
+      <li>النشر على السيرفر الحالي — تدريب فريق الإدارة</li>
+      <li>تسليم الكود المصدري كاملاً + توثيق الاستخدام</li>
+    </ul>
+  </div>
+</div>
+
+<p><strong>المدة الإجمالية:</strong> 5 أسابيع</p>
+
+<h3>التسليمات</h3>
+<ul>
+  <li>موقع React.js متكامل — جميع صفحات الشركة بتصميم عصري</li>
+  <li>لوحة تحكم React.js كاملة — إدارة المحتوى والطلبات</li>
+  <li>نظام Backend — حسب المسار المختار</li>
+  <li>كود مصدري كامل مع توثيق + تدريب عملي</li>
+  <li>شهر صيانة ودعم فني مجاني</li>
+</ul>
+
+<div class="pb"></div>
+<h2 class="section"><span class="num">05</span> هيكل الأسعار</h2>
+
+<table>
+  <tr><th>البند</th><th style="text-align:left;">المبلغ</th></tr>
+  <tr><td>تطوير الموقع العام — React.js جميع الصفحات</td><td style="text-align:left;">400 دولار</td></tr>
+  <tr><td>لوحة تحكم إدارية كاملة — React.js Dashboard</td><td style="text-align:left;">400 دولار</td></tr>
+  <tr><td>النظام الخلفي + API + قاعدة البيانات</td><td style="text-align:left;">350 دولار</td></tr>
+  <tr><td>الاختبار والنشر والتدريب</td><td style="text-align:left;">150 دولار</td></tr>
+  <tr><td>شهر صيانة ودعم مجاني</td><td style="text-align:left;">—</td></tr>
+  <tr class="total-row"><td><strong>المجموع — خيار Firebase</strong></td><td style="text-align:left;"><strong>1,200 دولار</strong></td></tr>
+  <tr class="total-row"><td><strong>المجموع — خيار WordPress</strong></td><td style="text-align:left;"><strong>1,500 دولار</strong></td></tr>
+  <tr class="total-row"><td><strong>المجموع — الخيار الهجين</strong></td><td style="text-align:left;"><strong>1,350 دولار</strong></td></tr>
+</table>
+
+<div class="highlight">
+  <strong>ملاحظات:</strong><br>
+  • السعر شامل التطوير والاختبار والنشر والتدريب والتوثيق.<br>
+  • لا يشمل تكاليف خارجية قد يفرضها Firebase عند الاستخدام الثقيل.<br>
+  • جدول الدفع: 40% عند بدء العمل — 30% عند اكتمال الموقع العام — 30% عند التسليم.<br>
+  • صيانة اختيارية بعد الشهر المجاني: يتم الاتفاق عليها بعقد منفصل.<br>
+  • إذا تم طلب خصائص إضافية خارج نطاق هذا العرض، سيتم الاتفاق عليها بشكل منفصل.
+</div>
+
+<div class="pb"></div>
+<h2 class="section"><span class="num">06</span> لماذا العمل معي؟</h2>
+
+<ul>
+  <li><strong>مهندس برمجيات متخصص:</strong> خبرة عملية في React.js، Firebase، WordPress Headless، وبناء لوحات التحكم</li>
+  <li><strong>فهم مجال النقل:</strong> حلول مصممة لاحتياجات شركات النقل والتخليص الجمركي</li>
+  <li><strong>شفافية كاملة:</strong> كود مصدري مفتوح — لا أسرار، كل شيء موثق وواضح</li>
+  <li><strong>التزام بالمواعيد:</strong> خطة عمل واضحة بـ 5 أسابيع مع تسليمات محددة</li>
+  <li><strong>دعم مستمر:</strong> شهر مجاني + عقود صيانة اختيارية</li>
+</ul>
+
+<h3 style="margin-top: 32px;">ماذا يعني هذا الاستثمار لـ GTS؟</h3>
+
+<table>
+  <tr><th style="width:25%;">المستفيد</th><th>القيمة المضافة</th></tr>
+  <tr><td><strong>العملاء</strong></td><td>تجربة تصفح احترافية سريعة — استعلامات مباشرة — صورة ذهنية حديثة عن GTS</td></tr>
+  <tr><td><strong>الفريق الإداري</strong></td><td>إدارة محتوى بنقرة زر — إحصائيات الزوار والطلبات — متابعة الاستفسارات</td></tr>
+  <tr><td><strong>الإدارة العليا</strong></td><td>بيانات وتحليلات لدعم القرارات — تقارير أداء جاهزة</td></tr>
+</table>
+
+<h3 style="margin-top: 30px;">للتواصل وبدء العمل</h3>
+
+<table class="contact-table">
+  <tr><td style="padding-left: 24px;"><strong>المُعد:</strong></td><td>م. محمد علي — مهندس برمجيات</td></tr>
+  <tr><td style="padding-left: 24px;"><strong>البريد:</strong></td><td>xm0d@hotmail.com</td></tr>
+  <tr><td style="padding-left: 24px;"><strong>الجوال:</strong></td><td>00966546481125</td></tr>
+</table>
+
+</body>
+</html>
